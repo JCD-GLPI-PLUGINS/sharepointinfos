@@ -20,7 +20,7 @@ class PluginSharepointinfosConfig extends CommonDBTM
    static function getTypeName($nb = 0)
    {
       // Texte simple : GLPI l'échappe dans ses messages (« Élément modifié : … ») ; l'icône est dans l'onglet.
-      return __('Sharepoint Infos', 'sharepointinfos');
+      return __('SharePoint Infos', 'sharepointinfos');
    }
 
    static function getInstance()
@@ -70,7 +70,7 @@ class PluginSharepointinfosConfig extends CommonDBTM
 
             <div class="col-md-6">
                <label for="ClientSecret" class="form-label mb-1"><?php echo __('Client Secret', 'sharepointinfos'); ?></label>
-               <?php echo Html::input('ClientSecret', ['value' => $config->ClientSecret(), 'class' => 'form-control', 'id' => 'ClientSecret']); ?>
+               <?php echo Html::input('ClientSecret', ['value' => $config->ClientSecret(), 'type' => 'password', 'autocomplete' => 'new-password', 'class' => 'form-control', 'id' => 'ClientSecret']); ?>
                <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['ClientSecret'] ?? ''); ?>
             </div>
             <div class="col-md-6">
@@ -106,9 +106,9 @@ class PluginSharepointinfosConfig extends CommonDBTM
                <label for="Link" class="form-label mb-1">
                   <?php echo __('Lien de redirection vers la liste', 'sharepointinfos'); ?>
                </label>
-               <?php echo Html::input('Link', ['value' => $config->Link(), 'class' => 'form-control', 'id' => 'Link', 'placeholder' => 'Liste techno']); ?>
+               <?php echo Html::input('Link', ['value' => $config->Link(), 'class' => 'form-control', 'id' => 'Link', 'placeholder' => 'https://votreentreprise.sharepoint.com/sites/clients/Lists/Clients/AllItems.aspx']); ?>
                <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['Link'] ?? ''); ?>
-               <small class="form-text text-muted">https://votreentreprise.sharepoint.com/sites/XXXXX/Lists/XXXXX/AllItems.aspx</small>
+               <small class="form-text text-muted">Adresse de la liste ouverte dans le navigateur. Le bouton « Voir sur SharePoint » de l'onglet y ajoute le nom de l'entité.</small>
             </div>
             </div>
          </div>
@@ -128,7 +128,7 @@ class PluginSharepointinfosConfig extends CommonDBTM
 
          <div class="card-body">
             <p class="text-muted mb-0">
-               <?php echo __('Cliquez sur "Statut de connexion SharePoint" pour afficher le détail des vérifications.', 'sharepointinfos'); ?>
+               <?php echo __('Cliquez sur « Statut de connexion SharePoint » pour afficher le détail des vérifications.', 'sharepointinfos'); ?>
             </p>
          </div>
       </div>
@@ -161,7 +161,7 @@ class PluginSharepointinfosConfig extends CommonDBTM
                   data-bs-toggle="tooltip"
                   data-bs-placement="top"
                   title="<?php echo __(
-                     "Pensez à vérifier les droits de suppression, de lecture et d'écriture sur le site SharePoint afin d'assurer son bon fonctionnement et une récupération optimale des métadonnées.",
+                     "Le plugin ne fait que lire : l'application doit pouvoir lire le site SharePoint (permission Microsoft Graph Sites.Read.All, ou accès en lecture à ce seul site).",
                      'sharepointinfos'
                   ); ?>"></i>
             </h5>
@@ -263,7 +263,7 @@ class PluginSharepointinfosConfig extends CommonDBTM
    function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
    {
       if ($item->getType() == 'Config') {
-         return __('<span class="d-flex align-items-center"><i class="fa-solid fa-share-alt me-2"></i>Sharepoint Infos</span>', "sharepointinfos");
+         return __('<span class="d-flex align-items-center"><i class="fa-solid fa-share-alt me-2"></i>SharePoint Infos</span>', "sharepointinfos");
       }
       return '';
    }

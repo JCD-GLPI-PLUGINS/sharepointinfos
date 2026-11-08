@@ -170,7 +170,7 @@ class PluginSharepointinfosSharepoint extends CommonDBTM {
 
     protected function resolveListByDisplayName(string $token, string $siteId, string $listDisplayName) {
         $url = GRAPH_BASE.'/sites/'.rawurlencode($siteId).'/lists?$filter='
-             . rawurlencode("displayName eq '$listDisplayName'");
+             . rawurlencode("displayName eq '" . str_replace("'", "''", $listDisplayName) . "'");
         $res = $this->http_get_json($url, ['Authorization: Bearer '.$token]);
         $js  = json_decode($res['body'], true);
         if (!empty($js['value'][0])) return $js['value'][0];
@@ -317,14 +317,14 @@ class PluginSharepointinfosSharepoint extends CommonDBTM {
         if (!$token) {
             $out['accessToken'] = [
                 'status'  => 0,
-                'message' => "Échec de l'obtention du token (vérifie TenantID/ClientID/Secret et droits app Graph)."
+                'message' => "Échec de l'obtention du jeton : vérifiez le Tenant ID, le Client ID, le Client Secret et les droits de l'application dans Microsoft Graph."
             ];
             // On continue quand même pour remonter un max d’infos
         } else {
             $shown = substr($token, 0, 6).'…';
             $out['accessToken'] = [
                 'status'  => 1,
-                'message' => "OK (préfixe: {$shown})"
+                'message' => "OK (préfixe : {$shown})"
             ];
         }
 
@@ -335,12 +335,12 @@ class PluginSharepointinfosSharepoint extends CommonDBTM {
             if (is_array($siteId) && isset($siteId['error'])) {
                 $out['siteID'] = [
                     'status'  => 0,
-                    'message' => "Échec résolution site: ".($siteId['error'] ?? 'inconnu')
+                    'message' => "Échec de la résolution du site : ".($siteId['error'] ?? 'inconnu')
                 ];
             } else {
                 $out['siteID'] = [
                     'status'  => 1,
-                    'message' => "OK (siteId: {$siteId})"
+                    'message' => "OK (siteId : {$siteId})"
                 ];
             }
         } else {
@@ -358,7 +358,7 @@ class PluginSharepointinfosSharepoint extends CommonDBTM {
             if (isset($list['error'])) {
                 $out['listAccess'] = [
                     'status'  => 0,
-                    'message' => "Échec accès liste '{$this->listDisplayName}' (".$list['error'].")"
+                    'message' => "Échec de l'accès à la liste « {$this->listDisplayName} » (".$list['error'].")"
                 ];
             } else {
                 $listId = $list['id'] ?? null;
@@ -375,7 +375,7 @@ class PluginSharepointinfosSharepoint extends CommonDBTM {
                     if ($http === 200) {
                         $out['listAccess'] = [
                             'status'  => 1,
-                            'message' => "OK (listId: {$listId})"
+                            'message' => "OK (listId : {$listId})"
                         ];
                     } else {
                         $out['listAccess'] = [
@@ -412,7 +412,7 @@ class PluginSharepointinfosSharepoint extends CommonDBTM {
                 $count = is_array($js['value'] ?? null) ? count($js['value']) : 0;
                 $out['graphQuery'] = [
                     'status'  => 1,
-                    'message' => "OK (items retournés: {$count})"
+                    'message' => "OK (éléments retournés : {$count})"
                 ];
             } else {
                 $out['graphQuery'] = [
