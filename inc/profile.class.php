@@ -12,7 +12,7 @@ class PluginSharepointinfosProfile extends Profile {
    function getTabNameForItem(CommonGLPI $item, $withtemplate = 0) {
       if ($item->getType() == 'Profile') {
          //return __('SHAREPOINTINFOS', 'sharepointinfos');
-         return __('<span class="d-flex align-items-center"><i class="fa-solid fa-share-alt me-2"></i>Sharepoint Infos</span>', "sharepointinfos");
+         return __('<span class="d-flex align-items-center"><i class="fa-solid fa-share-alt me-2"></i>SharePoint Infos</span>', "sharepointinfos");
       }
       return '';
    }

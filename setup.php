@@ -30,18 +30,15 @@ function plugin_init_sharepointinfos() { // fonction glpi d'initialisation du pl
 
       $PLUGIN_HOOKS['config_page']['sharepointinfos'] = '../../front/config.form.php?forcetab=' . urlencode('PluginSharepointinfosConfig$1'); // initialisation de la page config
       Plugin::registerClass('PluginSharepointinfosConfig', ['addtabon' => 'Config']); // ajout de la de la class config dans glpi
-
-      $PLUGIN_HOOKS['post_show_item']['sharepointinfos'] = ['PluginSharepointinfosTicket', 'postShowItemNewTicketSHAREPOINTINFOS']; // initialisation de la class
-      //$PLUGIN_HOOKS['pre_show_item']['sharepointinfos'] = ['PluginSharepointinfosTicket', 'postShowItemNewTaskSHAREPOINTINFOS']; // initialisation de la class
    }
 }
 
 function plugin_version_sharepointinfos() { // fonction version du plugin (verification et affichage des infos de la version)
    return [
-      'name'           => _n('sharepoint infos', 'sharepoint infos', 2, 'sharepointinfos'),
+      'name'           => __('SharePoint Infos', 'sharepointinfos'),
       'version'        => PLUGIN_SHAREPOINTINFOS_VERSION,
       'author'         => 'REINERT Joris',
-      'homepage'       => 'https://www.jcd-groupe.fr',
+      'homepage'       => 'https://lrydark.github.io/sharepointinfos/',
       'requirements'   => [
          'glpi' => [
             'min' => PLUGIN_SHAREPOINTINFOS_MIN_GLPI,

@@ -153,12 +153,18 @@ class PluginSharepointinfosTicket extends CommonDBTM {
                   echo '</div>';
             }
             
-            // Bouton de redirection vers SharePoint en bas
-            echo '<div style="margin: 20px 0; text-align: right;">';
-            echo '<a href="' . $config->Link() . '?q=' . $entityName . '" target="_blank" style="display: inline-block; padding: 10px 20px; background: #0078d4; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background 0.3s;">';        echo '<i class="fas fa-external-link-alt" style="margin-right: 8px;"></i>';
-            echo 'Voir sur SharePoint';
-            echo '</a>';
-            echo '</div>';
+            // Bouton vers la liste SharePoint, filtrée sur le nom de l'entité : adresse échappée, nom encodé,
+            // et pas de bouton tant que le lien n'est pas renseigné.
+            $link = trim((string)$config->Link());
+            if ($link !== '') {
+               $href = $link . (str_contains($link, '?') ? '&' : '?') . 'q=' . rawurlencode($entityName);
+               echo '<div style="margin: 20px 0; text-align: right;">';
+               echo '<a href="' . $escape($href) . '" target="_blank" rel="noopener" style="display: inline-block; padding: 10px 20px; background: #0078d4; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background 0.3s;">';
+               echo '<i class="fas fa-external-link-alt" style="margin-right: 8px;"></i>';
+               echo 'Voir sur SharePoint';
+               echo '</a>';
+               echo '</div>';
+            }
          } else {
             echo '<div class="alert alert-info">Aucune information trouvée pour cette entité</div>';
          }
