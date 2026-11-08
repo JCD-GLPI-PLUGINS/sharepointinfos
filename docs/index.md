@@ -26,11 +26,9 @@ jamais la liste.
 
 ```mermaid
 flowchart LR
-    A["Ticket :<br/>onglet Infos Clients"] --> B["Nom de l'entité<br/>du ticket"]
-    B --> C["Microsoft Graph<br/>(jeton de l'application)"]
-    C --> D["Liste SharePoint :<br/>Titre, Client ou Code Sage<br/>égal au nom de l'entité"]
-    D --> E["Fiche du client<br/>dans l'onglet"]
-    E --> F["Bouton<br/>Voir sur SharePoint"]
+    A["Ticket :<br/>onglet Infos Clients"] --> B["Liste SharePoint<br/>(Microsoft Graph) :<br/>Titre, Client ou Code Sage<br/>égal au nom de l'entité"]
+    B --> C["Fiche du client<br/>dans l'onglet"]
+    C --> D["Bouton<br/>Voir sur SharePoint"]
 ```
 
 ## Versions
