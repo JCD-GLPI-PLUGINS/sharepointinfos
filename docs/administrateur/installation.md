@@ -21,7 +21,7 @@ La branche `GLPI_10` (version 1.0.3) est figée : elle ne reçoit plus de correc
 ## Installer
 
 1. Téléchargez l'archive de la version qui correspond à votre GLPI, depuis les
-   [releases du dépôt](https://github.com/LRYDark/sharepointinfos/releases).
+   [releases du dépôt](https://github.com/GLPI-JCD/sharepointinfos/releases).
 2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `sharepointinfos`.
 3. **Configuration → Plugins** : **Installer**, puis **Activer** le plugin **SharePoint Infos**.
 

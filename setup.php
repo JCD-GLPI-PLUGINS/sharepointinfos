@@ -38,7 +38,7 @@ function plugin_version_sharepointinfos() { // fonction version du plugin (verif
       'name'           => __('SharePoint Infos', 'sharepointinfos'),
       'version'        => PLUGIN_SHAREPOINTINFOS_VERSION,
       'author'         => 'REINERT Joris',
-      'homepage'       => 'https://lrydark.github.io/sharepointinfos/',
+      'homepage'       => 'https://glpi-jcd.github.io/sharepointinfos/',
       'requirements'   => [
          'glpi' => [
             'min' => PLUGIN_SHAREPOINTINFOS_MIN_GLPI,
