@@ -76,7 +76,7 @@ foreach ($hooks as [, $class, $suffix, $method]) {
     $source = (string) @file_get_contents("$plugin/inc/" . strtolower($suffix) . '.class.php');
     $check("crochets : $class::$method existe", preg_match('/function\s+' . preg_quote($method, '/') . '\s*\(/', $source) === 1);
 }
-$check('setup : lien vers la documentation', str_contains($setup, "'homepage'       => 'https://glpi-jcd.github.io/sharepointinfos/'"));
+$check('setup : lien vers la documentation', str_contains($setup, "'homepage'       => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/sharepointinfos/src/branch/GLPI_11/docs/index.md'"));
 preg_match('/PLUGIN_SHAREPOINTINFOS_MIN_GLPI",\s*"(\d+)\./', $setup, $m);
 $major = (int) explode('.', GLPI_VERSION)[0];
 $check('setup : version minimale de GLPI dans la série de la branche', isset($m[1]) && (int) $m[1] === $major,
