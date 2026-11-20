@@ -39,6 +39,7 @@ function plugin_version_sharepointinfos() { // fonction version du plugin (verif
       'name'           => __('SharePoint Infos', 'sharepointinfos'),
       'version'        => PLUGIN_SHAREPOINTINFOS_VERSION,
       'author'         => 'REINERT Joris',
+      'license'        => 'GPLv3+',
       'homepage'       => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/sharepointinfos/src/branch/GLPI_11/docs/index.md',
       'requirements'   => [
          'glpi' => [
