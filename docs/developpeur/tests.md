@@ -45,4 +45,4 @@ production, en lecture.
 1. Monter `PLUGIN_SHAREPOINTINFOS_VERSION` dans `setup.php`.
 2. Si la base change : compléter `PluginSharepointinfosConfig::install()` sans recréer la table (une installation
    existante passe par la même méthode).
-3. Pousser, attendre la CI verte, créer la release (`SharePointInfos-glpi_11-x.y.z` ou série GLPI 12).
+3. Pousser, attendre la CI verte, créer la release (`sharepointinfos-x.y.z_glpi11` et `sharepointinfos-x.y.z_glpi12`, même numéro sur les deux branches).

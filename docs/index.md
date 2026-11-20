@@ -37,7 +37,7 @@ flowchart LR
 |---|---|---|
 | GLPI 10.0.x | 1.0.3 (figée, sans correctifs) | `GLPI_10` |
 | GLPI 11.0.x | 1.1.3 | `GLPI_11` |
-| GLPI 12.0.x | 1.2.1 | `GLPI_12` |
+| GLPI 12.0.x | 1.1.3 | `GLPI_12` |
 
 Les écrans sont les mêmes dans GLPI 11 et GLPI 12. Les captures de cette documentation viennent d'une instance de
 test, **sans liste SharePoint réelle** : les valeurs des champs sont fictives, et la fiche d'un client est décrite

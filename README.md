@@ -23,8 +23,8 @@ SharePoint Infos est un plugin pour GLPI qui affiche **dans le ticket** la fiche
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | `GLPI_12` | 1.2.1 | pas encore publiée |
-| 11.0 à 11.2 | `GLPI_11` | 1.1.3 | `SharePointInfos-glpi_11-1.1.3` |
+| 12.0.x | `GLPI_12` | 1.1.3 | `sharepointinfos-1.1.3_glpi12` |
+| 11.0 à 11.2 | `GLPI_11` | 1.1.3 | `sharepointinfos-1.1.3_glpi11` |
 | 10.0 à 10.2 | `GLPI_10` | 1.0.3 (figée) | `SharePointInfos-1.0.3` |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
