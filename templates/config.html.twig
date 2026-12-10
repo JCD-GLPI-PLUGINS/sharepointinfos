@@ -1,0 +1,114 @@
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="container-fluid">
+   <form id="main-form" name="asset_form" method="post" action="{{ action }}" data-submit-once>
+      {% if csrf_token is defined %}
+         {{ fields.csrfField() }}
+         {{ fields.hiddenField('plugin_sharepointinfos_csrf_token', csrf_token) }}
+      {% endif %}
+      {{ fields.hiddenField('id', id) }}
+
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-brand-office me-2" aria-hidden="true"></i>{{ __('Connexion SharePoint (API Graph)', 'sharepointinfos') }}</h3>
+         </div>
+         <div class="card-body">
+            <div class="row">
+               {% for name, label in {
+                  TenantID: __('Tenant ID', 'sharepointinfos'),
+                  ClientID: __('Client ID', 'sharepointinfos'),
+                  Hostname: __("Nom d’hôte SharePoint", 'sharepointinfos'),
+                  SitePath: __('Chemin du Site', 'sharepointinfos'),
+                  ListDisplayName: __('Nom de la Liste SharePoint', 'sharepointinfos'),
+                  Link: __('Lien de redirection vers la liste', 'sharepointinfos'),
+               } %}
+                  {{ fields.textField(name, values[name], label, {
+                     id: name,
+                     helper: helps[name]|default(''),
+                     additional_attributes: {placeholder: placeholders[name]|default('')},
+                  }) }}
+               {% endfor %}
+               {% set secret_action %}
+                  {% if has_secret %}
+                     <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="sharepointinfos-edit-secret"
+                             data-edit="{{ __('Modifier ou effacer le secret', 'sharepointinfos') }}"
+                             data-cancel="{{ __('Annuler la modification', 'sharepointinfos') }}">
+                        {{ __('Modifier ou effacer le secret', 'sharepointinfos') }}
+                     </button>
+                  {% endif %}
+               {% endset %}
+               {{ fields.passwordField('ClientSecret', '', __('Client Secret', 'sharepointinfos'), {
+                  id: 'ClientSecret', disabled: has_secret, clearable: false, add_field_html: secret_action,
+                  additional_attributes: {autocomplete: 'new-password'},
+                  helper: __('Pour effacer le secret, autorisez sa modification et laissez le champ vide.', 'sharepointinfos'),
+               }) }}
+            </div>
+            {% for notice in notices %}
+               {% if notice %}<div class="alert alert-warning mt-2 mb-0">{{ notice|raw }}</div>{% endif %}
+            {% endfor %}
+         </div>
+      </div>
+
+      <div class="d-flex flex-row-reverse gap-2 mb-3">
+         <button type="submit" name="update" value="1" class="btn btn-primary">
+            <i class="ti ti-device-floppy" aria-hidden="true"></i><span>{{ _x('button', 'Save') }}</span>
+         </button>
+         <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#customModal">
+            <i class="ti ti-plug-connected" aria-hidden="true"></i><span>{{ __('Statut de connexion SharePoint', 'sharepointinfos') }}</span>
+         </button>
+      </div>
+   </form>
+</div>
+
+<div class="modal fade" id="customModal" tabindex="-1" aria-labelledby="sharepointinfos-status-title" aria-hidden="true">
+   <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+         <div class="modal-header">
+            <h5 class="modal-title" id="sharepointinfos-status-title">{{ __('Statut de connexion SharePoint', 'sharepointinfos') }}</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Fermer', 'sharepointinfos') }}"></button>
+         </div>
+         <div class="modal-body">
+            <div class="table-responsive">
+               <table class="table align-middle mb-0">
+                  <thead><tr><th>{{ __('Champ', 'sharepointinfos') }}</th><th>{{ __('Statut', 'sharepointinfos') }}</th></tr></thead>
+                  <tbody>
+                     {% for key, label in status_fields %}
+                        {% if status[key] is defined %}
+                           <tr>
+                              <td>{{ label }}</td>
+                              <td>
+                                 <i class="ti {{ status[key].status ? 'ti-circle-check text-success' : 'ti-circle-x text-danger' }} me-2" aria-hidden="true"></i>
+                                 {{ status[key].message|default('') }}
+                              </td>
+                           </tr>
+                        {% endif %}
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            <div class="alert alert-info mt-3 mb-0">
+               {{ __('L’application doit disposer d’un accès en lecture au site SharePoint.', 'sharepointinfos') }}
+            </div>
+         </div>
+         <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ __('Fermer', 'sharepointinfos') }}</button>
+         </div>
+      </div>
+   </div>
+</div>
+{% if has_secret %}
+<script>
+(function () {
+   const button = document.getElementById('sharepointinfos-edit-secret');
+   const input = document.getElementById('ClientSecret');
+   button.addEventListener('click', function () {
+      input.disabled = !input.disabled;
+      input.value = '';
+      button.textContent = input.disabled ? button.dataset.edit : button.dataset.cancel;
+      if (!input.disabled) {
+         input.focus();
+      }
+   });
+})();
+</script>
+{% endif %}

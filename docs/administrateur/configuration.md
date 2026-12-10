@@ -54,6 +54,8 @@ Au-delà de **5 000 lignes**, SharePoint refuse les recherches sur des colonnes 
 **Configuration → Générale → onglet SharePoint Infos**, ou **Configuration → Plugins → SharePoint Infos**. Il faut le
 droit *Configuration : mettre à jour* de GLPI ; GLPI 12 redemande en plus votre mot de passe (*Zone sensible*).
 
+Les champs sont dans la carte **Connexion SharePoint (API Graph)**. Le secret enregistré est masqué. Pour le changer, cliquez sur **Modifier ou effacer le secret**, saisissez le nouveau secret, puis cliquez sur **Sauvegarder**. Pour le retirer, laissez le champ vide après avoir autorisé sa modification.
+
 ![La connexion SharePoint, avec des valeurs fictives](../images/config.png)
 
 | Champ | Ce qu'il contient | Exemple |
@@ -66,7 +68,7 @@ droit *Configuration : mettre à jour* de GLPI ; GLPI 12 redemande en plus votre
 | **Nom de la Liste SharePoint** | Le nom de la liste tel qu'il s'affiche dans SharePoint. Faute de nom exact, le plugin prend la première liste dont le nom contient ce texte. | `Clients` |
 | **Lien de redirection vers la liste** | L'adresse de la liste ouverte dans le navigateur. Le bouton *Voir sur SharePoint* y ajoute une recherche sur le nom de l'entité. Vide : pas de bouton. | `https://votreentreprise.sharepoint.com/sites/clients/Lists/Clients/AllItems.aspx` |
 
-Cliquez sur **Enregistrer**. Les sept valeurs sont chiffrées dans la base avec la clé de GLPI (voir
+Cliquez sur **Sauvegarder**. Les sept valeurs sont chiffrées dans la base avec la clé de GLPI (voir
 [Installation](installation.md)).
 
 ## 4. Tester la connexion
