@@ -41,210 +41,40 @@ class PluginSharepointinfosConfig extends CommonDBTM
       require_once PLUGIN_SHAREPOINTINFOS_DIR.'/front/SharePointGraph.php';
 
       $sharepoint = new PluginSharepointinfosSharepoint();
-      $config->showFormHeader(['colspan' => 4]);
-      // showFormHeader() opens <table><tr><td>; close them properly before rendering card layout
-      echo '</td></tr></table>';
-      ?>
+      $values = [];
+      $notices = [];
+      foreach (['TenantID', 'ClientID', 'Hostname', 'SitePath', 'ListDisplayName', 'Link', 'ClientSecret'] as $name) {
+         if ($name !== 'ClientSecret') {
+            $values[$name] = $config->$name();
+         }
+         $notices[$name] = PluginSharepointinfosCrypto::unreadableNotice($config->fields[$name] ?? '');
+      }
 
-      <!-- CARD : Connexion SharePoint -->
-      <div class="card mb-3">
-         <div class="card-header">
-            <h3 class="card-title mb-0">
-            <?php echo __('Connexion SharePoint (API Graph)', 'sharepointinfos'); ?>
-            </h3>
-         </div>
-         <div class="card-body">
-            <div class="row g-3">
-            <div class="col-md-6">
-               <label for="TenantID" class="form-label mb-1"><?php echo __('Tenant ID', 'sharepointinfos'); ?></label>
-               <?php echo Html::input('TenantID', ['value' => $config->TenantID(), 'class' => 'form-control', 'id' => 'TenantID']); ?>
-               <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['TenantID'] ?? ''); ?>
-            </div>
-            <div class="col-md-6">
-               <label for="ClientID" class="form-label mb-1"><?php echo __('Client ID', 'sharepointinfos'); ?></label>
-               <?php echo Html::input('ClientID', ['value' => $config->ClientID(), 'class' => 'form-control', 'id' => 'ClientID']); ?>
-               <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['ClientID'] ?? ''); ?>
-            </div>
-
-            <div class="col-md-6">
-               <label for="ClientSecret" class="form-label mb-1"><?php echo __('Client Secret', 'sharepointinfos'); ?></label>
-               <?php echo Html::input('ClientSecret', ['value' => $config->ClientSecret(), 'type' => 'password', 'autocomplete' => 'new-password', 'class' => 'form-control', 'id' => 'ClientSecret']); ?>
-               <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['ClientSecret'] ?? ''); ?>
-            </div>
-            <div class="col-md-6">
-               <label for="Hostname" class="form-label mb-1">
-                  <?php echo __('Nom d\'hôte SharePoint', 'sharepointinfos'); ?>
-                  <small class="text-muted">(ex: votreentreprise.sharepoint.com)</small>
-               </label>
-               <?php echo Html::input('Hostname', ['value' => $config->Hostname(), 'class' => 'form-control', 'id' => 'Hostname', 'placeholder' => 'votreentreprise.sharepoint.com']); ?>
-               <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['Hostname'] ?? ''); ?>
-            </div>
-
-            <div class="col-md-6">
-               <label for="SitePath" class="form-label mb-1">
-                  <?php echo __('Chemin du Site', 'sharepointinfos'); ?>
-                  <small class="text-muted">(ex: /sites/clients)</small>
-               </label>
-               <?php echo Html::input('SitePath', ['value' => $config->SitePath(), 'class' => 'form-control', 'id' => 'SitePath', 'placeholder' => '/sites/clients']); ?>
-               <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['SitePath'] ?? ''); ?>
-               <small class="form-text text-muted">Copier depuis l'URL : https://votreentreprise.sharepoint.com<strong>/sites/clients</strong>/...</small>
-            </div>
-
-            <div class="col-md-6">
-               <label for="ListDisplayName" class="form-label mb-1">
-                  <?php echo __('Nom de la Liste SharePoint', 'sharepointinfos'); ?>
-                  <small class="text-muted">(nom exact affiché dans SharePoint)</small>
-               </label>
-               <?php echo Html::input('ListDisplayName', ['value' => $config->ListDisplayName(), 'class' => 'form-control', 'id' => 'ListDisplayName', 'placeholder' => 'Liste techno']); ?>
-               <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['ListDisplayName'] ?? ''); ?>
-               <small class="form-text text-muted">Le nom exact tel qu'affiché dans SharePoint (sensible à la casse)</small>
-            </div>
-
-            <div class="col-md-6">
-               <label for="Link" class="form-label mb-1">
-                  <?php echo __('Lien de redirection vers la liste', 'sharepointinfos'); ?>
-               </label>
-               <?php echo Html::input('Link', ['value' => $config->Link(), 'class' => 'form-control', 'id' => 'Link', 'placeholder' => 'https://votreentreprise.sharepoint.com/sites/clients/Lists/Clients/AllItems.aspx']); ?>
-               <?php echo PluginSharepointinfosCrypto::unreadableNotice($config->fields['Link'] ?? ''); ?>
-               <small class="form-text text-muted">Adresse de la liste ouverte dans le navigateur. Le bouton « Voir sur SharePoint » de l'onglet y ajoute le nom de l'entité.</small>
-            </div>
-            </div>
-         </div>
-      </div>
-
-      <!-- CARD : Bouton de test de connexion -->
-      <div class="card mb-3">
-         <div class="card-header d-flex align-items-center justify-content-between">
-            <h3 class="card-title mb-0"><?php echo __('Connexion SharePoint', 'sharepointinfos'); ?></h3>
-            <button type="button"
-                     class="btn btn-outline-primary btn-sm"
-                     data-bs-toggle="modal"
-                     data-bs-target="#customModal">
-               <?php echo __('Statut de connexion SharePoint', 'sharepointinfos'); ?>
-            </button>
-         </div>
-
-         <div class="card-body">
-            <p class="text-muted mb-0">
-               <?php echo __('Cliquez sur « Statut de connexion SharePoint » pour afficher le détail des vérifications.', 'sharepointinfos'); ?>
-            </p>
-         </div>
-      </div>
-
-      <?php
-      // ---------- MODAL DE TEST DE CONNEXION ----------
-      $result = $sharepoint->checkSharePointAccess();
-
-      $statusIcons = [
-      1 => '<i class="fa fa-check-circle text-success"></i>', // ✅ Succès
-      0 => '<i class="fa fa-times-circle text-danger"></i>'   // ❌ Échec
-      ];
-
-      $fields = [
-      'accessToken'      => __('Token d\'accès', 'sharepointinfos'),
-      'siteID'           => __('Site ID', 'sharepointinfos'),
-      'listAccess'       => __('Accès à la Liste SharePoint', 'sharepointinfos'),
-      'graphQuery'       => __('Microsoft Graph Query', 'sharepointinfos')
-      ];
-      ?>
-
-      <div class="modal fade" id="customModal" tabindex="-1" aria-labelledby="AddSharepointinfosModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-lg">
-         <div class="modal-content">
-
-            <div class="modal-header">
-            <h5 class="modal-title" id="AddSharepointinfosModalLabel">
-               <?php echo __('Statut de connexion SharePoint', 'sharepointinfos'); ?>
-               <i class="fa-solid fa-circle-info text-secondary ms-1"
-                  data-bs-toggle="tooltip"
-                  data-bs-placement="top"
-                  title="<?php echo __(
-                     "Le plugin ne fait que lire : l'application doit pouvoir lire le site SharePoint (permission Microsoft Graph Sites.Read.All, ou accès en lecture à ce seul site).",
-                     'sharepointinfos'
-                  ); ?>"></i>
-            </h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo __('Fermer', 'sharepointinfos'); ?>"></button>
-            </div>
-
-            <div class="modal-body">
-            <ul class="list-group">
-
-               <!-- En-tête -->
-               <li class="list-group-item">
-                  <div class="row fw-bold">
-                  <div class="col-4"><?php echo __('Champ', 'sharepointinfos'); ?></div>
-                  <div class="col-6"><?php echo __('Statut', 'sharepointinfos'); ?></div>
-                  <div class="col-2 text-center"><?php echo __('Validation', 'sharepointinfos'); ?></div>
-                  </div>
-               </li>
-
-               <?php
-               foreach ($fields as $key => $label) {
-                  if (!isset($result[$key])) {
-                  continue;
-                  }
-                  $status  = (int)($result[$key]['status'] ?? 0);
-                  $message = (string)($result[$key]['message'] ?? '');
-                  $icon    = $statusIcons[$status] ?? $statusIcons[0];
-
-                  echo "<li class='list-group-item'>";
-                  echo "<div class='row align-items-center gy-1'>";
-
-                     // Colonne Champ
-                     echo "<div class='col-4'><strong>$label</strong></div>";
-
-                     // Colonne Statut
-                     echo "<div class='col-6'>";
-                     echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
-                     echo "</div>";
-
-                     // Colonne Validation (icône)
-                     echo "<div class='col-2 text-center'>$icon</div>";
-
-                  echo "</div>";
-                  echo "</li>";
-               }
-               ?>
-
-            </ul>
-            </div>
-
-            <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo __('Fermer', 'sharepointinfos'); ?></button>
-            </div>
-
-         </div>
-      </div>
-      </div>
-
-      <script>
-         // Bootstrap 5 : init tooltips quand le DOM est prêt
-         document.addEventListener('DOMContentLoaded', function () {
-         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
-            new bootstrap.Tooltip(el);
-         });
-         });
-      </script>
-
-      <style>
-      /* Alignement propre dans la liste du modal */
-      #customModal .list-group-item .row > [class^="col-"] { display: flex; align-items: center; }
-      /* Optionnel : renforce l'alignement vertical */
-      #customModal .list-group-item { padding-top: .6rem; padding-bottom: .6rem; }
-      </style>
-     
-      <?php
-
-      echo "<table class='tab_cadre_fixe'>";
-         echo "<tr class='tab_bg_1'>";
-            echo "<td class='right'>";
-               echo "<input type='submit' class='submit' name='update' value=\"" . __('Save') . "\">";
-            echo "</td>";
-         echo "</tr>";
-      echo "</table>";
-      // showFormButtons() closes a table before rendering buttons; open a minimal one to keep valid HTML
-      echo "<table class='tab_cadre_fixe'>";
-      $config->showFormButtons(['candel' => false]);
+      \Glpi\Application\View\TemplateRenderer::getInstance()->display('@sharepointinfos/config.html.twig', [
+         'action' => $config->getFormURL(),
+         'id' => $config->getID(),
+         'values' => $values,
+         'notices' => $notices,
+         'has_secret' => (string)($config->fields['ClientSecret'] ?? '') !== '',
+         'helps' => [
+            'SitePath' => __('Copiez le chemin du site depuis son URL.', 'sharepointinfos'),
+            'ListDisplayName' => __('Reprenez le nom exact affiché dans SharePoint, casse comprise.', 'sharepointinfos'),
+            'Link' => __('Le bouton « Voir sur SharePoint » ajoute le nom de l’entité à cette adresse.', 'sharepointinfos'),
+         ],
+         'placeholders' => [
+            'Hostname' => 'exemple.sharepoint.com',
+            'SitePath' => '/sites/clients',
+            'ListDisplayName' => 'Liste techno',
+            'Link' => 'https://exemple.sharepoint.com/sites/clients/Lists/Clients/AllItems.aspx',
+         ],
+         'status' => $sharepoint->checkSharePointAccess(),
+         'status_fields' => [
+            'accessToken' => __("Token d'accès", 'sharepointinfos'),
+            'siteID' => __('Site ID', 'sharepointinfos'),
+            'listAccess' => __('Accès à la Liste SharePoint', 'sharepointinfos'),
+            'graphQuery' => __('Microsoft Graph Query', 'sharepointinfos'),
+         ],
+      ]);
       return false;
    }
 
