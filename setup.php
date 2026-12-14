@@ -39,7 +39,7 @@ function plugin_version_sharepointinfos() { // fonction version du plugin (verif
       'version'        => PLUGIN_SHAREPOINTINFOS_VERSION,
       'author'         => 'REINERT Joris',
       'license'        => 'GPLv3+',
-      'homepage'       => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/sharepointinfos/src/branch/GLPI_12/docs/index.md',
+      'homepage'       => 'https://jcd-glpi-plugins.github.io/sharepointinfos/',
       'requirements'   => [
          'glpi' => [
             'min' => PLUGIN_SHAREPOINTINFOS_MIN_GLPI,
