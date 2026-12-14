@@ -1,8 +1,8 @@
 # SharePoint Infos
 
-[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](docs/index.md) ![GLPI](https://img.shields.io/badge/GLPI-10%20%7C%2011%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
+[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](https://jcd-glpi-plugins.github.io/sharepointinfos/) ![GLPI](https://img.shields.io/badge/GLPI-10%20%7C%2011%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
 
-> 📖 **Documentation complète : [lire la documentation](docs/index.md)**
+> 📖 **Documentation complète : [lire la documentation](https://jcd-glpi-plugins.github.io/sharepointinfos/)**
 >
 > Guide utilisateur pas à pas, guide administrateur et documentation développeur, avec des captures.
 
@@ -42,13 +42,13 @@ La version pour GLPI 10 est figée : elle ne reçoit plus de correctifs. Seules 
 2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `sharepointinfos`.
 3. Dans GLPI, ouvrez **Configuration > Plugins**, cliquez sur **Installer**, puis sur **Activer**.
 
-Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](docs/administrateur/index.md).
+Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](https://jcd-glpi-plugins.github.io/sharepointinfos/administrateur/).
 
 ## Documentation
 
-- [Guide utilisateur](docs/utilisateur/index.md) : lire l'onglet Infos Clients, comprendre ses messages
-- [Guide administrateur](docs/administrateur/index.md) : installation, application Microsoft, liste SharePoint, configuration, droits, dépannage
-- [Documentation développeur](docs/developpeur/index.md) : architecture, appels Microsoft Graph, données, tests
+- [Guide utilisateur](https://jcd-glpi-plugins.github.io/sharepointinfos/utilisateur/) : lire l'onglet Infos Clients, comprendre ses messages
+- [Guide administrateur](https://jcd-glpi-plugins.github.io/sharepointinfos/administrateur/) : installation, application Microsoft, liste SharePoint, configuration, droits, dépannage
+- [Documentation développeur](https://jcd-glpi-plugins.github.io/sharepointinfos/developpeur/) : architecture, appels Microsoft Graph, données, tests
 
 ## Licence
 
